@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
-using SkateSpotter.Logic.Interfaces;
+using SkateSpotter.Logic.Services;
 using SkateSpotter.Presentation.Models;
 using System.Security.Claims;
 
@@ -9,9 +9,9 @@ namespace SkateSpotter.Presentation.Controllers
 {
     public class AccountController : Controller
     {
-        private readonly IUserService _userService;
+        private readonly UserService _userService;
 
-        public AccountController(IUserService userService)
+        public AccountController(UserService userService)
         {
             _userService = userService;
         }

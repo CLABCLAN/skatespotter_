@@ -3,7 +3,7 @@ using SkateSpotter.Logic.Models;
 
 namespace SkateSpotter.Logic.Services
 {
-    public class SpotService : ISpotService
+    public class SpotService
     {
         private readonly ISpotRepository _spotRepository;
 

@@ -3,7 +3,7 @@ using SkateSpotter.Logic.Models;
 
 namespace SkateSpotter.Logic.Services
 {
-    public class ReviewService : IReviewService
+    public class ReviewService
     {
         private readonly ISpotRepository _spotRepository;
         private readonly IReviewRepository _reviewRepository;

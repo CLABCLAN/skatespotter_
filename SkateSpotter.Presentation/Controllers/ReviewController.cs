@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SkateSpotter.Logic.Interfaces;
+using SkateSpotter.Logic.Services;
 using SkateSpotter.Logic.Models;
 using SkateSpotter.Presentation.Models;
 using System.Security.Claims;
@@ -9,9 +9,9 @@ namespace SkateSpotter.Presentation.Controllers
 {
     public class ReviewController : Controller
     {
-        private readonly IReviewService _reviewService;
+        private readonly ReviewService _reviewService;
 
-        public ReviewController(IReviewService reviewService)
+        public ReviewController(ReviewService reviewService)
         {
             _reviewService = reviewService;
         }

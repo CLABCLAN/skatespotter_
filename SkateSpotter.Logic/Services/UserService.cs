@@ -3,7 +3,7 @@ using SkateSpotter.Logic.Models;
 
 namespace SkateSpotter.Logic.Services
 {
-    public class UserService : IUserService
+    public class UserService
     {
         private readonly IUserRepository _userRepository;
 
@@ -19,6 +19,9 @@ namespace SkateSpotter.Logic.Services
 
             var user = _userRepository.GetByUsername(username);
             if (user == null) return null;
+
+            if (string.IsNullOrEmpty(user.PasswordHashed))
+                return null;
 
             bool correct = BCrypt.Net.BCrypt.Verify(password, user.PasswordHashed);
             return correct ? user : null;

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SkateSpotter.Logic.Interfaces;
+using SkateSpotter.Logic.Services;
 using SkateSpotter.Logic.Models;
 using SkateSpotter.Presentation.Models;
 using System.Security.Claims;
@@ -9,10 +9,10 @@ namespace SkateSpotter.Presentation.Controllers
 {
     public class SpotController : Controller
     {
-        private readonly ISpotService _spotService;
-        private readonly IReviewService _reviewService;
+        private readonly SpotService _spotService;
+        private readonly ReviewService _reviewService;
 
-        public SpotController(ISpotService spotService, IReviewService reviewService)
+        public SpotController(SpotService spotService, ReviewService reviewService)
         {
             _spotService = spotService;
             _reviewService = reviewService;
@@ -29,7 +29,16 @@ namespace SkateSpotter.Presentation.Controllers
             var spot = _spotService.GetById(id);
             if (spot == null) return NotFound();
 
-            spot.Reviews = _reviewService.GetBySpotId(id).ToList();
+            var reviews = _reviewService.GetBySpotId(id).ToList();
+
+            // tijdelijk — verwijder dit na het debuggen
+            Console.WriteLine($"Aantal reviews gevonden: {reviews.Count}");
+            foreach (var r in reviews)
+            {
+                Console.WriteLine($"Review: {r.ReviewId} | Rating: {r.Rating} | Username: {r.Username} | SpotId: {r.SpotId}");
+            }
+
+            spot.Reviews = reviews;
             return View(spot);
         }
 
