@@ -39,7 +39,7 @@
                 lng: @spot.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture),
                 rating: "@spot.GemRating.ToString("0.0")",
                 reviewCount: @spot.ReviewCount,
-                createdBy: "@spot.CreatedByUsername",
+                createdBy: "@spot.CreatedBy.Username",
                 url: "@Url.Action("Detail", "Spot", new { id = spot.SpotId })"
                 },
             </text>

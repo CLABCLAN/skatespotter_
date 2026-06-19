@@ -18,13 +18,13 @@ namespace SkateSpotter.Logic.Services
                 throw new ArgumentException("Username en wachtwoord zijn verplicht.");
 
             var user = _userRepository.GetByUsername(username);
-            if (user == null) return null;
+            if (user == null) 
+                throw new ArgumentException("username bestaat niet.");
 
-            if (string.IsNullOrEmpty(user.PasswordHashed))
-                return null;
+            if (!BCrypt.Net.BCrypt.Verify(password, user.PasswordHashed))
+                throw new ArgumentException("Wachtwoord is incorrect.");
 
-            bool correct = BCrypt.Net.BCrypt.Verify(password, user.PasswordHashed);
-            return correct ? user : null;
+            return user;
         }
 
         public void Register(string username, string password, string? name)
@@ -38,12 +38,8 @@ namespace SkateSpotter.Logic.Services
             if (_userRepository.GetByUsername(username) != null)
                 throw new ArgumentException("Username is al in gebruik.");
 
-            var user = new User
-            {
-                Username = username,
-                PasswordHashed = BCrypt.Net.BCrypt.HashPassword(password),
-                Name = name
-            };
+            var user = new User(0, username, BCrypt.Net.BCrypt.HashPassword(password), name);
+            _userRepository.Create(user);
 
             _userRepository.Create(user);
         }

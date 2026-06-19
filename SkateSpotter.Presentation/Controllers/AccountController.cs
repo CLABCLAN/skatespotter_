@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
+using SkateSpotter.Logic.Exceptions;
 using SkateSpotter.Logic.Services;
 using SkateSpotter.Presentation.Models;
 using System.Security.Claims;
@@ -16,10 +17,8 @@ namespace SkateSpotter.Presentation.Controllers
             _userService = userService;
         }
 
-        // GET /Account/Login
         public IActionResult Login() => View(new LoginViewModel());
 
-        // POST /Account/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel vm)
@@ -51,12 +50,15 @@ namespace SkateSpotter.Presentation.Controllers
                 ModelState.AddModelError("", ex.Message);
                 return View(vm);
             }
+            catch (DatabaseException)
+            {
+                ModelState.AddModelError("", "Probeer later opnieuw.");
+                return View(vm);
+            }
         }
 
-        // GET /Account/Register
         public IActionResult Register() => View(new RegisterViewModel());
 
-        // POST /Account/Register
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult Register(RegisterViewModel vm)
@@ -73,9 +75,13 @@ namespace SkateSpotter.Presentation.Controllers
                 ModelState.AddModelError("", ex.Message);
                 return View(vm);
             }
+            catch (DatabaseException ex)
+            {
+                ModelState.AddModelError("", ex.Message);
+                return View(vm);
+            }
         }
 
-        // POST /Account/Logout
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
