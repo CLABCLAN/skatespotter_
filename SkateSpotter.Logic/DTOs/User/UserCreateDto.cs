@@ -1,8 +1,7 @@
-﻿namespace SkateSpotter.Data.DTOs
+﻿namespace SkateSpotter.Logic.DTOs.User
 {
-    public class UserDto
+    public class UserCreateDto
     {
-        public int UserId { get; set; }
         public string Username { get; set; } = string.Empty;
         public string PasswordHashed { get; set; } = string.Empty;
         public string? Name { get; set; }

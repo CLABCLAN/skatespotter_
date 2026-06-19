@@ -15,8 +15,9 @@ try
     builder.Services.AddScoped<IUserRepository>(_ => new UserRepository(connectionString));
 
     // Logic
-    builder.Services.AddScoped<ISpotService, SpotService>();
-    builder.Services.AddScoped<IReviewService, ReviewService>();
+    builder.Services.AddScoped<SpotService>();
+    builder.Services.AddScoped<ReviewService>();
+    builder.Services.AddScoped<UserService>();
 
     builder.Services.AddControllersWithViews();
 
@@ -31,7 +32,8 @@ try
     builder.Services.AddScoped<IUserRepository>(_ => new UserRepository(connectionString));
 
     // Logic
-    builder.Services.AddScoped<IUserService, UserService>();
+    builder.Services.AddScoped<ReviewService>();
+    builder.Services.AddScoped<SpotService>();
     var app = builder.Build();
 
     app.UseStaticFiles();

@@ -1,6 +1,6 @@
-﻿namespace SkateSpotter.Data.DTOs
+﻿namespace SkateSpotter.Logic.DTOs.Spot
 {
-    public class SpotDto
+    public class SpotReadDto
     {
         public int SpotId { get; set; }
         public string Name { get; set; } = string.Empty;
@@ -8,7 +8,7 @@
         public decimal Longitude { get; set; }
         public int CreatedUserId { get; set; }
         public string CreatedByUsername { get; set; } = string.Empty;
-
-        public List<ReviewDto> Reviews { get; set; } = new();
+        public double GemRating { get; set; }
+        public int ReviewCount { get; set; }
     }
 }

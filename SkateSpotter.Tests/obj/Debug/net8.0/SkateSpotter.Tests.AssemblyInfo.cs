@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SkateSpotter.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+172397ec47b878d2fcbde1d4de2c9e667c121715")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2443adae89cf3d88aaf727e19823150f78311662")]
 [assembly: System.Reflection.AssemblyProductAttribute("SkateSpotter.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SkateSpotter.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

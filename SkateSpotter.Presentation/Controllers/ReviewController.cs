@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SkateSpotter.Logic.Interfaces;
+using SkateSpotter.Logic.Exceptions;
 using SkateSpotter.Logic.Models;
+using SkateSpotter.Logic.Services;
 using SkateSpotter.Presentation.Models;
 using System.Security.Claims;
 
@@ -9,9 +10,9 @@ namespace SkateSpotter.Presentation.Controllers
 {
     public class ReviewController : Controller
     {
-        private readonly IReviewService _reviewService;
+        private readonly ReviewService _reviewService;
 
-        public ReviewController(IReviewService reviewService)
+        public ReviewController(ReviewService reviewService)
         {
             _reviewService = reviewService;
         }
@@ -30,14 +31,10 @@ namespace SkateSpotter.Presentation.Controllers
             if (!ModelState.IsValid) return View(vm);
 
             var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var username = User.Identity!.Name!;
 
-            var review = new Review
-            {
-                SpotId = vm.SpotId,
-                Rating = vm.Rating,
-                Comment = vm.Comment,
-                UserId = userId
-            };
+            var user = new User(userId, username, string.Empty, null);
+            var review = new Review(0, vm.Rating, vm.Comment, vm.SpotId, user);
 
             try
             {
@@ -47,6 +44,11 @@ namespace SkateSpotter.Presentation.Controllers
             catch (ArgumentException ex)
             {
                 ModelState.AddModelError("", ex.Message);
+                return View(vm);
+            }
+            catch (DatabaseException)
+            {
+                ModelState.AddModelError("", "Probeer later opnieuw.");
                 return View(vm);
             }
         }

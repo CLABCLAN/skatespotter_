@@ -1,8 +1,10 @@
 ﻿using Dapper;
 using MySql.Data.MySqlClient;
+using SkateSpotter.Logic.DTOs.Review;
 using SkateSpotter.Logic.Interfaces;
+using SkateSpotter.Logic.Mappers;
 using SkateSpotter.Logic.Models;
-using SkateSpotter.Data.DTOs;
+using SkateSpotter.Logic.Exceptions;
 
 namespace SkateSpotter.Data.Repositories
 {
@@ -19,59 +21,55 @@ namespace SkateSpotter.Data.Repositories
 
         public IEnumerable<Review> GetAll()
         {
-            using var conn = CreateConnection();
-            var dtos = conn.Query<ReviewDto>("SELECT * FROM review");
-            return dtos.Select(ToModel);
+            try
+            {
+                using var conn = CreateConnection();
+                return conn.Query<ReviewReadDto>("SELECT * FROM review").Select(ReviewMapper.ToModel);
+
+            }
+            catch (Exception ex)
+            {
+                throw new DatabaseException("Fout bij het ophalen van reviews.", ex);
+            }
         }
 
         public IEnumerable<Review> GetBySpotId(int spotId)
         {
-            using var conn = CreateConnection();
-            const string sql = @"
-        SELECT r.*, u.Username
-        FROM review r
-        LEFT JOIN user u ON r.UserId = u.UserId
-        WHERE r.SpotId = @SpotId";
+            try
+            {
+                using var conn = CreateConnection();
+                const string sql = @"
+            SELECT r.ReviewId, r.Rating, r.Comment, r.SpotId,
+                   u.UserId, u.Username
+            FROM review r
+            LEFT JOIN user u ON r.UserId = u.UserId
+            WHERE r.SpotId = @SpotId";
 
-            return conn.Query<ReviewDto>(sql, new { SpotId = spotId }).Select(ToModel);
-        }
-
-        public Review? GetById(int id)
-        {
-            using var conn = CreateConnection();
-            var dto = conn.QueryFirstOrDefault<ReviewDto>(
-                "SELECT * FROM review WHERE ReviewId = @Id", new { Id = id });
-            return dto == null ? null : ToModel(dto);
+                return conn.Query<ReviewReadDto>(sql, new { SpotId = spotId })
+                           .Select(ReviewMapper.ToModel);
+            }
+            catch (Exception ex)
+            {
+                throw new DatabaseException("Fout bij het ophalen van reviews voor de opgegeven spot.", ex);
+            }
         }
 
         public void Create(Review review)
         {
-            using var conn = CreateConnection();
-            const string sql = @"
-                INSERT INTO review (Rating, Comment, UserId, SpotId)
-                VALUES (@Rating, @Comment, @UserId, @SpotId)";
+            try
+            {
+                using var conn = CreateConnection();
+                const string sql = @"
+            INSERT INTO review (Rating, Comment, UserId, SpotId)
+            VALUES (@Rating, @Comment, @UserId, @SpotId)";
 
-            conn.Execute(sql, ToDto(review));
-        }
 
-        // Mapping
-        private static Review ToModel(ReviewDto dto) => new Review
-        {
-            ReviewId = dto.ReviewId,
-            Rating = dto.Rating,
-            Comment = dto.Comment,
-            UserId = dto.UserId,
-            Username = dto.Username,
-            SpotId = dto.SpotId
-        };
-
-        private static ReviewDto ToDto(Review model) => new ReviewDto
-        {
-            ReviewId = model.ReviewId,
-            Rating = model.Rating,
-            Comment = model.Comment,
-            UserId = model.UserId,
-            SpotId = model.SpotId
-        };
+                conn.Execute(sql, ReviewMapper.ToCreateDto(review));
+            }
+            catch (Exception ex)
+            {
+                throw new DatabaseException("Fout bij het aanmaken van de review.", ex);
+            }
+        } 
     }
 }

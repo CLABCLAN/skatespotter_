@@ -3,7 +3,7 @@ using SkateSpotter.Logic.Models;
 
 namespace SkateSpotter.Logic.Services
 {
-    public class SpotService : ISpotService
+    public class SpotService
     {
         private readonly ISpotRepository _spotRepository;
 
@@ -29,6 +29,10 @@ namespace SkateSpotter.Logic.Services
 
             if (spot.Latitude < -90 || spot.Latitude > 90 || spot.Longitude < -180 || spot.Longitude > 180)
                 throw new ArgumentException("Ongeldige locatie.");
+
+            // Was: spot.CreatedUserId → nu via object
+            if (spot.CreatedBy == null || spot.CreatedBy.UserId <= 0)
+                throw new ArgumentException("Ongeldige gebruiker.");
 
             _spotRepository.Create(spot);
         }

@@ -3,7 +3,7 @@ using SkateSpotter.Logic.Models;
 
 namespace SkateSpotter.Logic.Services
 {
-    public class ReviewService : IReviewService
+    public class ReviewService
     {
         private readonly ISpotRepository _spotRepository;
         private readonly IReviewRepository _reviewRepository;
@@ -22,27 +22,14 @@ namespace SkateSpotter.Logic.Services
             if (review.Rating < 1 || review.Rating > 5)
                 throw new ArgumentException("Rating moet tussen 1 en 5 zijn.");
 
-            var spot = _spotRepository.GetById(review.SpotId);
+            // Was: review.UserId → nu via object
+            if (review.User == null || review.User.UserId <= 0)
+                throw new ArgumentException("Ongeldige gebruiker.");
 
-            if (spot == null)
-                throw new ArgumentException("Spot bestaat niet.");
-
-            if (spot.CreatedUserId == review.UserId)
-                throw new ArgumentException("Je kunt geen review plaatsen op je eigen spot.");
+            if (review.SpotId == null || review.SpotId <= 0)
+                throw new ArgumentException("Ongeldige spot.");
 
             _reviewRepository.Create(review);
-        }
-
-
-
-        public IEnumerable<Review> GetAll()
-        {
-            throw new NotImplementedException();
-        }
-
-        public Review? GetById(int id)
-        {
-            throw new NotImplementedException();
         }
     }
 }

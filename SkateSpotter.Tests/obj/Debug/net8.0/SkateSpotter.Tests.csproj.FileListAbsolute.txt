@@ -1,4 +1,10 @@
 C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\bin\Debug\net8.0\CoverletSourceRootsMapping_SkateSpotter.Tests
+C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.csproj.AssemblyReference.cache
+C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.AssemblyInfoInputs.cache
+C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.AssemblyInfo.cs
+C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.csproj.CoreCompileInputs.cache
+C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.sourcelink.json
 C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\bin\Debug\net8.0\testhost.dll
 C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\bin\Debug\net8.0\testhost.exe
 C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\bin\Debug\net8.0\xunit.runner.visualstudio.dotnetcore.testadapter.dll
@@ -95,12 +101,6 @@ C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\bin\Debug\net8.0
 C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.dll
 C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\bin\Debug\net8.0\SkateSpotter.Logic.dll
 C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\bin\Debug\net8.0\SkateSpotter.Logic.pdb
-C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.csproj.AssemblyReference.cache
-C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.AssemblyInfoInputs.cache
-C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.AssemblyInfo.cs
-C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.csproj.CoreCompileInputs.cache
-C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.sourcelink.json
 C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpo.086745DD.Up2Date
 C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\SkateSpotter.Tests.dll
 C:\Users\rrmho\Documents\School\skatespotter\SkateSpotter.Tests\obj\Debug\net8.0\refint\SkateSpotter.Tests.dll

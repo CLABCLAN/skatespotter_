@@ -38,8 +38,8 @@
                 lat: @spot.Latitude.ToString(System.Globalization.CultureInfo.InvariantCulture),
                 lng: @spot.Longitude.ToString(System.Globalization.CultureInfo.InvariantCulture),
                 rating: "@spot.GemRating.ToString("0.0")",
-                reviews: @spot.Reviews.Count,
-                createdBy: "@spot.CreatedByUsername",
+                reviewCount: @spot.ReviewCount,
+                createdBy: "@spot.CreatedBy.Username",
                 url: "@Url.Action("Detail", "Spot", new { id = spot.SpotId })"
                 },
             </text>
@@ -52,7 +52,7 @@
         .bindPopup(`
         <strong>${spot.name}</strong><br>
         👤 ${spot.createdBy}<br>
-        ⭐ ${spot.rating} (${spot.reviews} reviews)<br>
+        ⭐ ${spot.rating} (${spot.reviewCount} reviews)<br>
         <a href="${spot.url}">Bekijk spot →</a>
         `);
         });
